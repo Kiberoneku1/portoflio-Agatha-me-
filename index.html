@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио ученика KIBERone</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --card-bg: #f8f9fa;
+            --header-bg: rgba(255, 255, 255, 0.95);
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --transition-speed: 0.3s;
+        }
+        
+        .dark-theme {
+            --primary-color: #1abc9c;
+            --secondary-color: #ecf0f1;
+            --accent-color: #e74c3c;
+            --bg-color: #121212;
+            --text-color: #f0f0f0;
+            --card-bg: #1e1e1e;
+            --header-bg: rgba(30, 30, 30, 0.95);
+            --shadow-color: rgba(0, 0, 0, 0.3);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-top: 70px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Шапка */
+        header {
+            background-color: var(--header-bg);
+            box-shadow: 0 2px 10px var(--shadow-color);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo i {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--primary-color);
+            transition: width var(--transition-speed);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .theme-toggle {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: transform 0.2s;
+        }
+        
+        .theme-toggle:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Герой-секция */
+        .hero {
+            padding: 60px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+        
+        .highlight {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        /* Основное содержимое */
+        main {
+            padding: 40px 0;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            text-align: center;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+        
+        .card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            align-items: center;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .avatar {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--primary-color);
+            box-shadow: 0 0 20px var(--shadow-color);
+        }
+        
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .activity-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            border-top: 4px solid var(--primary-color);
+        }
+        
+        .activity-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .interests {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .interest-tag {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .strengths {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .strength {
+            background-color: var(--card-bg);
+            padding: 10px 20px;
+            border-radius: 20px;
+            border: 2px solid var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .strength i {
+            color: var(--primary-color);
+        }
+        
+        .youtube-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #ff0000;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-top: 15px;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+        
+        .youtube-link:hover {
+            transform: translateY(-3px);
+        }
+        
+        /* Подвал */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .avatar {
+                width: 200px;
+                height: 200px;
+            }
+        }
+        
+        /* Анимация появления */
+        .fade-in {
+            animation: fadeIn 1s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка с навигацией -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-code"></i>
+                <h1>KIBERone Portfolio</h1>
+            </div>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#home">Главная</a></li>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#activities">Мои занятия</a></li>
+                    <li><a href="#interests">Интересы</a></li>
+                </ul>
+            </nav>
+            
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Герой-секция -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2 class="fade-in">Всем привет! Меня зовут Дед Мороз... Ой, извини, не тот сценарий 😅</h2>
+            <p class="fade-in">Я ученица школы программирования <span class="highlight">KIBERone</span>. Здесь мы делаем много интересного, к примеру, я пишу это портфолио прямо на занятии!</p>
+        </div>
+    </section>
+    
+    <!-- Основное содержимое -->
+    <main class="container">
+        <!-- Обо мне -->
+        <section id="about" class="fade-in">
+            <h2 class="section-title">Обо мне</h2>
+            <div class="card">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Привет! 👋</h3>
+                        <p>Я учусь в школе программирования KIBERone, где мы изучаем разные интересные вещи. Кроме этого, я хожу в центр раннего дошкольного развития детей (или просто "Да Винчи"), на танцы и кружок вожатого в школе.</p>
+                        <p>У меня карие глаза и такие же волосы. Я люблю музыку, животных, вкусняшки, поесть, 13 карт (и много чего ещё, если брать мультфильмы) и, конечно, друзей с родными.</p>
+                        <p>Мои сильные стороны: доброта, упорство, веселье, фантазия и дружелюбие.</p>
+                        <div class="strengths">
+                            <div class="strength"><i class="fas fa-heart"></i> Доброта</div>
+                            <div class="strength"><i class="fas fa-fist-raised"></i> Упорство</div>
+                            <div class="strength"><i class="fas fa-laugh-beam"></i> Веселье</div>
+                            <div class="strength"><i class="fas fa-lightbulb"></i> Фантазия</div>
+                            <div class="strength"><i class="fas fa-users"></i> Дружелюбие</div>
+                        </div>
+                    </div>
+                    <div class="about-image">
+                        <div class="avatar-placeholder">
+                            <i class="fas fa-user-circle avatar" style="font-size: 250px; color: var(--primary-color);"></i>
+                        </div>
+                        <p style="margin-top: 15px;"><em>Карие глаза и волосы</em></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Мои занятия -->
+        <section id="activities" class="fade-in">
+            <h2 class="section-title">Мои занятия</h2>
+            <div class="activities-grid">
+                <div class="activity-card">
+                    <i class="fas fa-laptop-code"></i>
+                    <h3>KIBERone</h3>
+                    <p>В школе программирования мы делаем много интересного! Например, прямо сейчас я пишу это портфолио на занятии. У нас есть переменка, где мы проводим зарядку на глаза и тело, а потом играем.</p>
+                </div>
+                
+                <div class="activity-card">
+                    <i class="fas fa-child"></i>
+                    <h3>Да Винчи</h3>
+                    <p>Центр раннего развития, где тоже очень круто и интересно! Теперь я знаю, как выглядит китайский иероглиф, который обозначает "человек". А в конце каждого занятия мы берём конфетку 🍬</p>
+                </div>
+                
+                <div class="activity-card">
+                    <i class="fas fa-music"></i>
+                    <h3>Танцы</h3>
+                    <p>Я хожу на танцы, где мы разучиваем разные движения, готовим номера для выступлений и просто весело проводим время под музыку!</p>
+                </div>
+                
+                <div class="activity-card">
+                    <i class="fas fa-campground"></i>
+                    <h3>Кружок вожатого</h3>
+                    <p>В школе я посещаю кружок вожатого, где мы учимся организовывать мероприятия, работать с детьми и развиваем лидерские качества.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Интересы и YouTube -->
+        <section id="interests" class="fade-in">
+            <h2 class="section-title">Мои интересы и YouTube</h2>
+            <div class="card">
+                <h3>Что я люблю</h3>
+                <div class="interests">
+                    <div class="interest-tag">Музыка</div>
+                    <div class="interest-tag">Животные</div>
+                    <div class="interest-tag">Вкусняшки</div>
+                    <div class="interest-tag">Поесть</div>
+                    <div class="interest-tag">13 карт</div>
+                    <div class="interest-tag">Мультфильмы</div>
+                    <div class="interest-tag">Друзья</div>
+                    <div class="interest-tag">Родные</div>
+                </div>
+                
+                <h3 style="margin-top: 30px;">Мой YouTube канал</h3>
+                <p>У меня есть YouTube канал <strong>Агата ТВ 130</strong>, куда я снимаю видео про Gacha Life/Club.</p>
+                <p>Признаюсь честно: я ненавижу стереотипы! Почему я написала это сразу после того, как сказала про Gacha? Потому что есть стереотипы, что Gacha — это позор и всё такое, а шикарные работы все опускают, и это печалит.</p>
+                
+                <a href="https://www.youtube.com/" target="_blank" class="youtube-link">
+                    <i class="fab fa-youtube"></i> Посетить мой канал Агата ТВ 130
+                </a>
+                
+                <div style="margin-top: 20px; padding: 15px; background-color: rgba(231, 76, 60, 0.1); border-radius: 5px; border-left: 4px solid var(--accent-color);">
+                    <p><strong>Моё мнение:</strong> Каждый имеет право на самовыражение через творчество. Неважно, используете ли вы Gacha, рисуете или снимаете видео — главное, чтобы это приносило радость вам и другим!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Подвал -->
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2023 Портфолио ученика KIBERone. Все права защищены.</p>
+            <p>Автор портфолио и создатель сайта: Ученица KIBERone</p>
+            <div class="footer-links">
+                <a href="#home">Главная</a>
+                <a href="#about">Обо мне</a>
+                <a href="#activities">Занятия</a>
+                <a href="#interests">Интересы</a>
+            </div>
+            <p>Сайт создан с использованием HTML, CSS и JavaScript</p>
+        </div>
+    </footer>
+    
+    <script>
+        // Переключение темы
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+        
+        // Проверяем сохраненную тему
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        if (currentTheme === 'dark') {
+            document.body.classList.add('dark-theme');
+            themeIcon.classList.remove('fa-moon');
+            themeIcon.classList.add('fa-sun');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            
+            if (document.body.classList.contains('dark-theme')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'light');
+            }
+        });
+        
+        // Плавная прокрутка для навигации
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Анимация при прокрутке
+        const observerOptions = {
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+        
+        // Наблюдаем за всеми секциями
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Добавляем небольшой интерактивный элемент
+        document.querySelectorAll('.activity-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
